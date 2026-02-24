@@ -2,10 +2,13 @@ package getuserbyid
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/tarlrsk/rec-service/internal/domain"
+	"github.com/tarlrsk/rec-service/lib/errs"
 )
 
 type adaptor struct {
@@ -35,7 +38,10 @@ func (a *adaptor) Execute(ctx context.Context, request Request) (*Response, erro
 		&user.SubscriptionType,
 		&user.CreatedAt,
 	)
-	if err != nil {
+	switch {
+	case errors.Is(err, pgx.ErrNoRows):
+		return nil, errs.NewNotFoundError(errs.ErrUserNotFound, fmt.Sprintf("User with ID %v does not exist", request.UserId))
+	case err != nil:
 		return nil, fmt.Errorf("failed to get user by id: %w", err)
 	}
 

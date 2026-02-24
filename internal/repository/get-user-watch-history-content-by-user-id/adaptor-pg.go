@@ -24,9 +24,9 @@ func (a *adaptor) Execute(ctx context.Context, request Request) ([]Response, err
 	rows, err := a.db.Query(
 		ctx,
 		`SELECT
-			uwh.id,
+			uwh.id as watch_history_id,
 			uwh.watched_at,
-			c.id,
+			c.id as content_id,
 			c.title,
 			c.genre,
 			c.popularity_score

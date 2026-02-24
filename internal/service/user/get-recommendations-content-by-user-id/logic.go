@@ -1,4 +1,4 @@
-package getrecommendcontentbyuserid
+package getrecommendationscontentbyuserid
 
 import (
 	"sort"
@@ -29,10 +29,6 @@ func (s *service) rankByModelScore(items []domain.ScoredContent, limit int) []Re
 		return items[i].Score > items[j].Score
 	})
 
-	if len(items) > limit {
-		items = items[:limit]
-	}
-
 	res := make([]RecommendedContent, len(items))
 	for i, v := range items {
 		res[i] = RecommendedContent{
@@ -41,25 +37,6 @@ func (s *service) rankByModelScore(items []domain.ScoredContent, limit int) []Re
 			Genre:           v.Content.Genre,
 			PopularityScore: v.Content.PopularityScore,
 			Score:           v.Score,
-		}
-	}
-	return res
-}
-
-func (s *service) rankByPopularity(items []domain.Content, limit int) []RecommendedContent {
-	sort.Slice(items, func(i, j int) bool {
-		return items[i].PopularityScore > items[j].PopularityScore
-	})
-	if len(items) > limit {
-		items = items[:limit]
-	}
-	res := make([]RecommendedContent, len(items))
-	for i, v := range items {
-		res[i] = RecommendedContent{
-			ContentId:       v.Id,
-			Title:           v.Title,
-			Genre:           v.Genre,
-			PopularityScore: v.PopularityScore,
 		}
 	}
 	return res

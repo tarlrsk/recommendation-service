@@ -5,6 +5,7 @@ import (
 	"log"
 
 	"github.com/joho/godotenv"
+	"github.com/tarlrsk/rec-service/httpserv"
 	"github.com/tarlrsk/rec-service/infrastructure"
 	"github.com/tarlrsk/rec-service/internal/seeder"
 )
@@ -15,25 +16,26 @@ func main() {
 
 	godotenv.Load()
 
-	dbPool, err := infrastructure.InitDB()
+	err := infrastructure.InitDB()
 	if err != nil {
 		log.Fatalf("Failed to initialize database: %v", err)
 	}
-	defer dbPool.Close()
+	defer infrastructure.DB.Close()
 
-	redisClient, err := infrastructure.InitRedis()
+	err = infrastructure.InitRedis()
 	if err != nil {
 		log.Fatalf("Failed to initialize Redis: %v", err)
 	}
-	defer redisClient.Close()
+	defer infrastructure.RDB.Close()
 
 	if *runSeeder {
 		log.Println("Starting deterministic seeding...")
-		if err := seeder.Run(dbPool); err != nil {
+		if err := seeder.Run(infrastructure.DB); err != nil {
 			log.Fatalf("Seeding failed: %v", err)
 		}
 		log.Println("Seeding completed successfully!")
 		return
 	}
 
+	httpserv.Run()
 }

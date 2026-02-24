@@ -10,7 +10,9 @@ import (
 	"github.com/redis/go-redis/v9"
 )
 
-func InitRedis() (*redis.Client, error) {
+var RDB *redis.Client
+
+func InitRedis() error {
 
 	rdb := redis.NewClient(&redis.Options{
 		Addr:     os.Getenv("REDIS_ADDR"),
@@ -28,9 +30,11 @@ func InitRedis() (*redis.Client, error) {
 	defer cancel()
 
 	if err := rdb.Ping(ctx).Err(); err != nil {
-		return nil, fmt.Errorf("unable to connect to redis: %w", err)
+		return fmt.Errorf("unable to connect to redis: %w", err)
 	}
 
+	RDB = rdb
 	log.Println("Successfully connected to Redis")
-	return rdb, nil
+
+	return nil
 }

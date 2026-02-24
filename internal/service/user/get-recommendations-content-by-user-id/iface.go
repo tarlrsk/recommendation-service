@@ -1,4 +1,4 @@
-package getrecommendcontentbyuserid
+package getrecommendationscontentbyuserid
 
 import "context"
 
@@ -7,8 +7,8 @@ type Service interface {
 }
 
 type Request struct {
-	UserId int64
-	Limit  int
+	UserId int64 `uri:"user_id" binding:"required"`
+	Limit  int   `form:"limit" binding:"min=0,max=50"`
 }
 
 type Response struct {

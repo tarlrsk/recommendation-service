@@ -2,11 +2,11 @@ package scoring
 
 import (
 	"context"
-	"errors"
 	"math/rand"
 	"time"
 
 	"github.com/tarlrsk/rec-service/internal/domain"
+	"github.com/tarlrsk/rec-service/lib/errs"
 )
 
 type adaptor struct {
@@ -20,7 +20,7 @@ func NewAdaptor() Port {
 func (a *adaptor) Execute(ctx context.Context, request Request) ([]Response, error) {
 	// 1. Failure Simulation
 	if a.rng.Float64() < 0.015 {
-		return nil, errors.New("model service unavailable")
+		return nil, errs.NewServiceUnavailableError(errs.ErrModelUnavailable, "Recommendation model is temporarily unavailable.")
 	}
 
 	// 2. Latency Simulation
