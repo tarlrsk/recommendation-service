@@ -13,7 +13,7 @@ type adaptor struct {
 	rng *rand.Rand
 }
 
-func NewAdaptor() *adaptor {
+func NewAdaptor() Port {
 	return &adaptor{rng: rand.New(rand.NewSource(42))}
 }
 

@@ -20,7 +20,7 @@ func NewAdaptorPG(
 	}
 }
 
-func (a *adaptor) Execute(request Request, ctx context.Context) ([]Response, error) {
+func (a *adaptor) Execute(ctx context.Context, request Request) ([]Response, error) {
 	query := `SELECT id, title, genre, popularity_score, created_at
         FROM content
         WHERE id != ALL($1)

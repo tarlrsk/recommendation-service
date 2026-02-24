@@ -7,7 +7,7 @@ import (
 )
 
 type Port interface {
-	Execute(request Request, ctx context.Context) (*Response, error)
+	Execute(ctx context.Context, request Request) (*Response, error)
 }
 
 type Request struct {
