@@ -5,6 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	getrecommendationscontentbyuserid "github.com/tarlrsk/rec-service/internal/service/user/get-recommendations-content-by-user-id"
+	"github.com/tarlrsk/rec-service/lib/errs"
 )
 
 type GetRecommendationsByUserIdHandler struct {
@@ -20,11 +21,11 @@ func NewGetRecommendationsByUserIdHandler(service getrecommendationscontentbyuse
 func (h *GetRecommendationsByUserIdHandler) Handle(ctx *gin.Context) {
 	var req getrecommendationscontentbyuserid.Request
 	if err := ctx.ShouldBindUri(&req); err != nil {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		ctx.Error(errs.NewBadRequestError(errs.FormatValidationError(err)))
 		return
 	}
 	if err := ctx.ShouldBindQuery(&req); err != nil {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		ctx.Error(errs.NewBadRequestError(errs.FormatValidationError(err)))
 		return
 	}
 

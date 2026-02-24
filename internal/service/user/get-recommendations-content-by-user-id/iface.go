@@ -14,6 +14,7 @@ type Request struct {
 type Response struct {
 	UserId              int64                `json:"user_id"`
 	RecommendedContents []RecommendedContent `json:"recommended_contents"`
+	MetaData            MetaData             `json:"meta_data"`
 }
 
 type RecommendedContent struct {
@@ -25,7 +26,7 @@ type RecommendedContent struct {
 }
 
 type MetaData struct {
-	CacheHit    bool  `json:"cache_hit"`
-	GeneratedAt int64 `json:"generated_at"`
-	TotalCount  int   `json:"total_count"`
+	CacheHit    bool   `json:"cache_hit"`
+	GeneratedAt string `json:"generated_at"`
+	TotalCount  int    `json:"total_count"`
 }

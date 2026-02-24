@@ -33,11 +33,11 @@ func (e *Errs) Message() string {
 	return e.ErrorMessage
 }
 
-func NewBadRequestError() Error {
+func NewBadRequestError(message string) Error {
 	return &Errs{
 		StatusCode:   http.StatusBadRequest,
 		ErrorCode:    "invalid_parameters",
-		ErrorMessage: "Invalid parameters",
+		ErrorMessage: message,
 	}
 }
 
