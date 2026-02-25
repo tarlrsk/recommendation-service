@@ -1,11 +1,10 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
-import { Rate, Trend, Counter } from 'k6/metrics';
+import { Rate, Counter } from 'k6/metrics';
 
 // Custom metrics
 const errorRate = new Rate('error_rate');
 const reqThroughput = new Counter('successful_requests');
-const latencyTrend = new Trend('request_latency', true);
 
 const BASE_URL = __ENV.BASE_URL || 'http://localhost:8080';
 
@@ -64,7 +63,6 @@ export default function () {
 
   errorRate.add(!passed);
   if (res.status === 200) reqThroughput.add(1);
-  latencyTrend.add(res.timings.duration);
 
   sleep(0.1);
 }
