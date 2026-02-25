@@ -135,19 +135,17 @@ export function handleSummary(data) {
   const missAvg = data.metrics.cache_miss_latency?.values?.avg?.toFixed(2) ?? 'N/A';
 
   const summary = `
-╔══════════════════════════════════════════════════╗
-║  Cache Effectiveness Test — Summary              ║
-╠══════════════════════════════════════════════════╣
-║  Average Latency      : ${avg.padStart(10)} ms           ║
-║  P95 Latency          : ${p95.padStart(10)} ms           ║
-║  P99 Latency          : ${p99.padStart(10)} ms           ║
-║  Throughput            : ${throughput.padStart(10)} req/s        ║
-║  Error Rate            : ${errRate.padStart(10)}                ║
-║  ────────────────────────────────────────────     ║
-║  Cache Hit Rate        : ${hitRate.padStart(10)}                ║
-║  Avg Latency (hit)     : ${hitAvg.padStart(10)} ms           ║
-║  Avg Latency (miss)    : ${missAvg.padStart(10)} ms           ║
-╚══════════════════════════════════════════════════╝
+  Cache Effectiveness Test — Summary
+  ──────────────────────────────────
+  Average Latency    : ${avg} ms
+  P95 Latency        : ${p95} ms
+  P99 Latency        : ${p99} ms
+  Throughput         : ${throughput} req/s
+  Error Rate         : ${errRate}
+
+  Cache Hit Rate     : ${hitRate}
+  Avg Latency (hit)  : ${hitAvg} ms
+  Avg Latency (miss) : ${missAvg} ms
 `;
   console.log(summary);
   return {};

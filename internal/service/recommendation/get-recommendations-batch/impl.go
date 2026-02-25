@@ -46,7 +46,7 @@ func (s *service) Execute(ctx context.Context, request Request) (*Response, erro
 		userIds[i] = user.Id
 	}
 
-	globalPool, err := s.contentRepo.Execute(ctx, getallcontents.Request{Limit: 500})
+	globalPool, err := s.contentRepo.Execute(ctx, getallcontents.Request{Limit: defaultContentBatchSize})
 	if err != nil {
 		return nil, err
 	}
@@ -58,7 +58,6 @@ func (s *service) Execute(ctx context.Context, request Request) (*Response, erro
 		return nil, err
 	}
 
-	const defaultContentLimit = 10
 	const numWorkers = 5
 
 	var wg sync.WaitGroup

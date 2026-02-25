@@ -23,7 +23,6 @@ services:
       - "6379:6379"
     volumes:
       - redis_data:/data
-    # ADD THIS SECTION:
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -43,7 +42,6 @@ services:
       postgres:
         condition: service_healthy
 
-  # SEEDER SERVICE: Runs your main.go with the -seed=true flag
   app-seed:
     build: .
     container_name: rec_service_seeder
@@ -69,6 +67,23 @@ services:
     depends_on:
       app-seed:
         condition: service_completed_successfully
+
+  # ── Migrate Down (rollback) ──
+  migrate-down:
+    image: migrate/migrate
+    volumes:
+      - ./db/migrations:/migrations
+    entrypoint:
+      - migrate
+      - -path=/migrations/
+      - -database=postgres://postgres:postgres@postgres:5432/rec_service_db?sslmode=disable
+      - down
+      - "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - tools
 
   # ── k6 Load Testing ──
   k6:

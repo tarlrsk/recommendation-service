@@ -4,6 +4,9 @@ import (
 	"context"
 )
 
+const defaultContentLimit = 10
+const defaultContentBatchSize = 500
+
 type Service interface {
 	Execute(ctx context.Context, request Request) (*Response, error)
 }

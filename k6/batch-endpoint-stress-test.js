@@ -133,15 +133,13 @@ export function handleSummary(data) {
     : 'N/A';
 
   const summary = `
-╔══════════════════════════════════════════════╗
-║  Batch Endpoint Stress Test — Summary        ║
-╠══════════════════════════════════════════════╣
-║  Average Latency : ${avg.padStart(10)} ms              ║
-║  P95 Latency     : ${p95.padStart(10)} ms              ║
-║  P99 Latency     : ${p99.padStart(10)} ms              ║
-║  Throughput       : ${throughput.padStart(10)} req/s           ║
-║  Error Rate       : ${errRate.padStart(10)}                   ║
-╚══════════════════════════════════════════════╝
+  Batch Endpoint Stress Test — Summary
+  ────────────────────────────────────
+  Average Latency : ${avg} ms
+  P95 Latency     : ${p95} ms
+  P99 Latency     : ${p99} ms
+  Throughput      : ${throughput} req/s
+  Error Rate      : ${errRate}
 `;
   console.log(summary);
   return {};

@@ -6,6 +6,7 @@ import (
 
 	"github.com/tarlrsk/rec-service/internal/domain"
 	"github.com/tarlrsk/rec-service/internal/model-client/scoring"
+	getallcontents "github.com/tarlrsk/rec-service/internal/repository/get-all-contents"
 )
 
 func (s *service) processSingleUser(
@@ -16,6 +17,21 @@ func (s *service) processSingleUser(
 ) ([]RecommendedContent, error) {
 
 	unwatched := s.filterWatched(history, globalPool, limit*2)
+
+	excludedIds := s.collectContentIds(globalPool)
+	for len(unwatched) < limit {
+		extraContent, err := s.contentRepo.Execute(ctx, getallcontents.Request{
+			ExcludeContentIds: excludedIds,
+			Limit:             defaultContentLimit,
+		})
+		if err != nil || len(extraContent) == 0 {
+			break
+		}
+
+		extra := s.filterWatched(history, extraContent, limit*2-len(unwatched))
+		unwatched = append(unwatched, extra...)
+		excludedIds = append(excludedIds, s.collectContentIds(extraContent)...)
+	}
 
 	genrePrefs := s.calculateGenrePreferences(history)
 
@@ -63,6 +79,14 @@ func (s *service) filterWatched(history []domain.UserWatchHistoryJoinContent, gl
 		}
 	}
 	return unwatched
+}
+
+func (s *service) collectContentIds(contents []domain.Content) []int64 {
+	ids := make([]int64, len(contents))
+	for i, c := range contents {
+		ids[i] = c.Id
+	}
+	return ids
 }
 
 func (s *service) calculateGenrePreferences(history []domain.UserWatchHistoryJoinContent) map[string]float64 {
