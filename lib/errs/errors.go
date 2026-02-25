@@ -8,13 +8,14 @@ import (
 type Error interface {
 	Error() string
 	Status() int
+	Code() string
 	Message() string
 }
 
 type Errs struct {
 	StatusCode   int    `json:"-"`
-	ErrorCode    string `json:"error"`
-	ErrorMessage string `json:"message"`
+	ErrorCode    string `json:"error,omitempty"`
+	ErrorMessage string `json:"message,omitempty"`
 }
 
 func (e *Errs) Error() string {
@@ -62,5 +63,13 @@ func NewServiceUnavailableError(errorCode, message string) Error {
 		StatusCode:   http.StatusServiceUnavailable,
 		ErrorCode:    errorCode,
 		ErrorMessage: message,
+	}
+}
+
+func NewGatewayTimeoutError() Error {
+	return &Errs{
+		StatusCode:   http.StatusGatewayTimeout,
+		ErrorCode:    "request_timeout",
+		ErrorMessage: "Request timed out",
 	}
 }

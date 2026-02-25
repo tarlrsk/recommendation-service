@@ -30,7 +30,7 @@ func main() {
 
 	if *runSeeder {
 		log.Println("Starting deterministic seeding...")
-		if err := seeder.Run(infrastructure.DB); err != nil {
+		if err := seeder.Run(infrastructure.DB, infrastructure.RDB); err != nil {
 			log.Fatalf("Seeding failed: %v", err)
 		}
 		log.Println("Seeding completed successfully!")

@@ -37,3 +37,28 @@ func (a *adaptor) GetCache(ctx context.Context, key string, target any) (bool, e
 	err = json.Unmarshal([]byte(val), target)
 	return true, err
 }
+
+func (a *adaptor) DeleteByUserID(ctx context.Context, userId int64) error {
+	pattern := fmt.Sprintf("rec:user:%d:limit:*", userId)
+
+	var cursor uint64
+	for {
+		keys, nextCursor, err := a.client.Scan(ctx, cursor, pattern, 10).Result()
+		if err != nil {
+			return fmt.Errorf("failed to scan redis keys: %w", err)
+		}
+
+		if len(keys) > 0 {
+			if err := a.client.Del(ctx, keys...).Err(); err != nil {
+				return fmt.Errorf("failed to delete redis keys: %w", err)
+			}
+		}
+
+		cursor = nextCursor
+		if cursor == 0 {
+			break
+		}
+	}
+
+	return nil
+}

@@ -6,9 +6,10 @@ import (
 	"math/rand"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/redis/go-redis/v9"
 )
 
-func Run(db *pgxpool.Pool) error {
+func Run(db *pgxpool.Pool, redisClient *redis.Client) error {
 	ctx := context.Background()
 
 	rng := rand.New(rand.NewSource(42))
@@ -16,6 +17,11 @@ func Run(db *pgxpool.Pool) error {
 	_, err := db.Exec(ctx, "TRUNCATE users, content, user_watch_history CASCADE")
 	if err != nil {
 		return fmt.Errorf("failed to truncate: %w", err)
+	}
+
+	err = redisClient.FlushAll(ctx).Err()
+	if err != nil {
+		return fmt.Errorf("failed to flush redis: %w", err)
 	}
 
 	countries := []string{"US", "GB", "CA", "AU", "DE"}
