@@ -70,6 +70,21 @@ services:
       app-seed:
         condition: service_completed_successfully
 
+  # ── k6 Load Testing ──
+  k6:
+    image: grafana/k6:latest
+    container_name: rec_service_k6
+    volumes:
+      - ./k6:/scripts
+    environment:
+      - BASE_URL=http://app:8080
+    depends_on:
+      app:
+        condition: service_started
+    profiles:
+      - test
+    entrypoint: ["k6"]
+
 volumes:
   postgres_data:
   redis_data:

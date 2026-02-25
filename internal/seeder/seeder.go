@@ -14,7 +14,7 @@ func Run(db *pgxpool.Pool, redisClient *redis.Client) error {
 
 	rng := rand.New(rand.NewSource(42))
 
-	_, err := db.Exec(ctx, "TRUNCATE users, content, user_watch_history CASCADE")
+	_, err := db.Exec(ctx, "TRUNCATE users, content, user_watch_history RESTART IDENTITY CASCADE")
 	if err != nil {
 		return fmt.Errorf("failed to truncate: %w", err)
 	}
